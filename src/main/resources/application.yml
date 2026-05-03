@@ -1,0 +1,40 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: backendmonolith
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/basicdb
+    username: postgres
+    password: random
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    # 'update' automatic table creation handle karega
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        # Dialect ko hatana behtar hai, Hibernate 6+ khud detect kar leta hai
+        # Par agar error aaye toh ise uncomment kar sakte hain
+        # dialect: org.hibernate.dialect.PostgreSQLDialect 
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    metrics:
+      enabled: true
